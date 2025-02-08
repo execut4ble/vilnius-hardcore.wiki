@@ -70,3 +70,6 @@ server {
    }
 }
 ```
+
+# Post-install steps
+Visit the `/crew` route on the site to create an admin user
