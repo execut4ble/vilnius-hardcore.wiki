@@ -18,9 +18,10 @@ npm i
 ## Set up the database
 1. Create a `docker-compose.yml` file (use the provided example `docker-compose.yml.example`)
 1. Edit the file and specify database port, postgres credentials and database name.
-1. Run `npm run db:start` to run the database Docker container (or use any other means to run the container, like Portainer)
-1. Create `.env` file containing database credentials (use the provided `.env.example` file as an example)
-1. Run `npm run db:push` to build database schema. Agree to execute all statements when asked.
+1. Run `npm run db:start` to run the database Docker container (or use any other means to run the container, like through Portainer). 
+If you are running the compose script from somewhere other than the root app directory (through Portainer), make sure the init.sql in `docker-compose.yml` has an absolute path, i.e. `/home/user/vilnius-hardcore/init.sql:/docker-entrypoint-initdb.d/init.sql`
+1. Create a `.env` file containing database credentials (use the provided `.env.example` file as an example)
+1. Run `npm run db:push` to build the database schema. Agree to execute all statements when asked.
 
 ## Create a production build
 Run `npm run build`
