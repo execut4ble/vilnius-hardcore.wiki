@@ -52,12 +52,17 @@ At this point the application should be accessible on mydomain:1337 (or similar)
 **vilnius-hardcore** comes with a simple Node image server for serving user uploaded pictures, however it is sometimes unstable and may crash, so I recommend using Nginx for serving static image files.
 If you have an nginx server, you can add the following site configuration.
 
+> [!NOTE]
+> The `client_max_body_size` setting should be higher than or equal to the `BODY_SIZE_LIMIT` environment variable.
+>
+> Additionally, make sure the application port in `proxy_pass` matches the .env file
+
 ```
 server {
   server_name mydomain.com;
 
   location / {
-                proxy_pass http://127.0.0.1:1337/; # Make sure the port matches your .env file
+                proxy_pass http://127.0.0.1:1337/;
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
