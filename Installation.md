@@ -27,9 +27,11 @@ If you are running the compose script from somewhere other than the root app dir
 Run `npm run build`
 
 ## Start the application
-Run the app using pm2. Make sure to set the environment option ORIGIN to the domain root URL, for example https://google.com
+Run the app using pm2. Make sure to set the environment option `ORIGIN` to the domain root URL, for example https://google.com
+
+`BODY_SIZE_LIMIT` sets the maximum allowed file upload size.
 ```
-BODY_SIZE_LIMIT=50M ORIGIN=mydomain PORT=1337 pm2 start 'node -r dotenv/config build' --name vilnius-hardcore --time
+BODY_SIZE_LIMIT=5M ORIGIN=mydomain PORT=1337 pm2 start 'node -r dotenv/config build' --name vilnius-hardcore --time
 ```
 
 pm2 runs the app in the background and provides some management tools:
@@ -61,6 +63,7 @@ server {
                 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
                 proxy_set_header X-Forwarded-Proto $scheme;
                 proxy_read_timeout 90;
+                client_max_body_size 5M;
         }
 
  # Serve images from /static/public/uploads
