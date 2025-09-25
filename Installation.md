@@ -28,9 +28,9 @@ Run `npm run build`
 ## Start the application
 Run the app using pm2. Make sure to set the environment variables:
 
-`ORIGIN` set this to the domain root URL, for example https://hardcore.lt
-`BODY_SIZE_LIMIT` sets the maximum allowed file upload size.
-`ADDRESS_HEADER` required if Nginx proxy is being used. This will forward client addresses when a comment is posted. If you're using the config below (see Nginx configuration), use the value `X-Real-IP`.
+* `ORIGIN` set this to the domain root URL, for example https://hardcore.lt
+* `BODY_SIZE_LIMIT` sets the maximum allowed file upload size.
+* `ADDRESS_HEADER` required if Nginx proxy is being used. This will forward client addresses when a comment is posted. If you're using the config below (see Nginx configuration), use the value `X-Real-IP`.
 ```
 ADDRESS_HEADER=X-Real-IP BODY_SIZE_LIMIT=5M ORIGIN=mydomain PORT=1337 pm2 start 'node -r dotenv/config build' --name vilnius-hardcore --time
 ```
