@@ -72,9 +72,9 @@ server {
                 client_max_body_size 5M;
         }
 
- # Serve images from /static/public/uploads
+ # Serve images from /uploads
    location /images/ {
-     alias /path/to/vilnius-hardcore/static/public/uploads/;
+     alias /path/to/vilnius-hardcore/uploads/;
      autoindex off;
      access_log off;
    }
