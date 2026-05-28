@@ -6,7 +6,7 @@
 * [pm2](https://pm2.keymetrics.io/)
 * nginx
 
-# Installation steps
+# Deployment steps
 ## Initialize Node dependencies
 
 ```bash
@@ -81,5 +81,5 @@ server {
 }
 ```
 
-# Post-install steps
+# Post-deploy steps
 Visit the `/crew` route on the site to create an admin user
