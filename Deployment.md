@@ -1,6 +1,6 @@
 # Prerequisites
 * Docker
-* [Node.js](https://nodejs.org/en/download/) 20 or higher
+* [Node.js](https://nodejs.org/en/download/) 22 or higher
 * [npm](https://docs.npmjs.com/cli/) 9+
 * [Git](https://git-scm.com/downloads)
 * [pm2](https://pm2.keymetrics.io/)
